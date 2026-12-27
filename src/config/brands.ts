@@ -46,6 +46,14 @@ export const operatorStack: StandaloneBrand = {
   audience: 'Owner-run small businesses',
 };
 
+/** Merch storefront for Operator Stack (tees, fleece, hats). */
+export const operatorStackSwag = {
+  id: 'operator-stack-swag',
+  name: 'Operator Stack Swag',
+  url: 'https://shop.operatorstack.io',
+  blurb: 'Tees, fleece, and hats for people who build systems that keep the work moving.',
+} as const;
+
 export const gathered: StandaloneBrand = {
   id: 'gathered',
   name: 'Gathered',

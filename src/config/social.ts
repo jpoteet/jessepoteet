@@ -20,6 +20,7 @@ export const brandShortLinks: SocialLink[] = [
   { id: 'gathered', label: 'Gathered', href: 'https://news.gatheredjourney.com/' },
   { id: 'ssp', label: 'Startup Screen Printing', href: 'https://jpoteet.us/ssp' },
   { id: 'alpine', label: 'Alpine Apparel Co', href: 'https://jpoteet.us/alpine' },
+  { id: 'operator-stack-swag', label: 'Operator Stack Swag', href: 'https://shop.operatorstack.io' },
 ];
 
 export const brandSameAs = [
@@ -31,6 +32,7 @@ export const brandSameAs = [
   'https://jpoteet.us/ssp',
   'https://jpoteet.us/alpine',
   'https://operatorstack.io',
+  'https://shop.operatorstack.io',
   'https://pricely.ink',
   'https://getgroupkit.com',
   'https://packed.ink',

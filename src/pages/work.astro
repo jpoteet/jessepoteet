@@ -2,7 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PrintProGroup from '@/components/PrintProGroup.astro';
 import NewsletterCTA from '@/components/NewsletterCTA.astro';
-import { alpineApparel, gathered, operatorStack } from '@/config/brands';
+import { alpineApparel, gathered, operatorStack, operatorStackSwag } from '@/config/brands';
 ---
 
 <BaseLayout
@@ -45,6 +45,9 @@ import { alpineApparel, gathered, operatorStack } from '@/config/brands';
         </a>
         <a href="/contact?type=operator-stack" class="text-sm font-semibold text-[var(--color-accent)] dark:text-[var(--color-dark-accent)]">
           Free 30-minute process review →
+        </a>
+        <a href={operatorStackSwag.url} class="text-sm font-semibold text-[var(--color-accent)] dark:text-[var(--color-dark-accent)]" rel="noopener noreferrer">
+          Shop Operator Stack Swag →
         </a>
       </p>
     </section>
