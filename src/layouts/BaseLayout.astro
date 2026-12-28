@@ -3,6 +3,7 @@ import BaseHead from '@/components/BaseHead.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import ScrollReveal from '@/components/ScrollReveal.astro';
+import CookieConsent from '@/components/CookieConsent.astro';
 
 interface Props {
   title?: string;
@@ -45,6 +46,15 @@ const {
     />
   </head>
   <body class:list={['flex min-h-screen flex-col antialiased', bodyClass]}>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-TFD334DC"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+        title="Google Tag Manager"></iframe>
+    </noscript>
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[var(--color-accent)] focus:px-4 focus:py-2 focus:text-white"
@@ -57,5 +67,6 @@ const {
     </main>
     <Footer personalOnly={personalOnly} />
     <ScrollReveal />
+    <CookieConsent />
   </body>
 </html>

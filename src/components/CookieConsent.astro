@@ -1,0 +1,310 @@
+---
+/**
+ * Cookie consent banner + preferences modal.
+ * Persists choices in localStorage and updates Google Consent Mode v2 via gtag.
+ */
+---
+
+<div
+  id="cookie-banner"
+  class="cookie-banner fixed inset-x-0 bottom-0 z-[60] hidden p-4 sm:p-6"
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="cookie-banner-title"
+  aria-describedby="cookie-banner-desc"
+  hidden
+>
+  <div
+    class="mx-auto flex max-w-3xl flex-col gap-4 rounded-lg border border-[var(--color-line)] bg-[var(--color-canvas-elevated)] p-5 shadow-lg dark:border-[var(--color-dark-line)] dark:bg-[var(--color-dark-elevated)] sm:p-6"
+  >
+    <div>
+      <p id="cookie-banner-title" class="font-display text-lg font-semibold text-[var(--color-ink)] dark:text-[var(--color-dark-ink)]">
+        Cookies on this site
+      </p>
+      <p
+        id="cookie-banner-desc"
+        class="mt-2 text-sm leading-relaxed text-[var(--color-ink-muted)] dark:text-[var(--color-dark-muted)]"
+      >
+        I use cookies and similar tools for essential site functions, and (with your permission) for analytics and marketing. You can accept all, reject non-essential, or choose what to allow.
+        See the
+        <a href="/cookie-policy/" class="font-semibold underline underline-offset-2 hover:text-[var(--color-ink)] dark:hover:text-[var(--color-dark-ink)]">Cookie Policy</a>
+        and
+        <a href="/privacy-policy/" class="font-semibold underline underline-offset-2 hover:text-[var(--color-ink)] dark:hover:text-[var(--color-dark-ink)]">Privacy Policy</a>.
+      </p>
+    </div>
+    <div class="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+      <button type="button" id="cookie-accept-all" class="btn-primary">Accept All</button>
+      <button type="button" id="cookie-reject" class="btn-secondary">Reject Non-Essential</button>
+      <button
+        type="button"
+        id="cookie-customize"
+        class="inline-flex items-center justify-center px-3 py-3 text-sm font-semibold text-[var(--color-ink-muted)] underline-offset-4 hover:underline dark:text-[var(--color-dark-muted)]"
+      >
+        Customize
+      </button>
+    </div>
+  </div>
+</div>
+
+<div
+  id="cookie-modal"
+  class="cookie-modal fixed inset-0 z-[70] hidden items-end justify-center bg-black/40 p-4 sm:items-center"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cookie-modal-title"
+  hidden
+>
+  <div
+    class="max-h-[min(90vh,40rem)] w-full max-w-lg overflow-y-auto rounded-lg border border-[var(--color-line)] bg-[var(--color-canvas-elevated)] p-5 shadow-xl dark:border-[var(--color-dark-line)] dark:bg-[var(--color-dark-elevated)] sm:p-6"
+    data-cookie-modal-panel
+  >
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <p id="cookie-modal-title" class="font-display text-xl font-semibold text-[var(--color-ink)] dark:text-[var(--color-dark-ink)]">
+          Cookie preferences
+        </p>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--color-ink-muted)] dark:text-[var(--color-dark-muted)]">
+          Strictly necessary cookies stay on so the site works. Everything else is optional.
+        </p>
+      </div>
+      <button
+        type="button"
+        id="cookie-modal-close"
+        class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-[var(--color-ink-muted)] transition hover:bg-[var(--color-line)] hover:text-[var(--color-ink)] dark:text-[var(--color-dark-muted)] dark:hover:bg-[var(--color-dark-line)] dark:hover:text-[var(--color-dark-ink)]"
+        aria-label="Close cookie preferences"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+
+    <ul class="mt-6 space-y-4">
+      <li class="rounded-md border border-[var(--color-line)] p-4 dark:border-[var(--color-dark-line)]">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p class="text-sm font-semibold text-[var(--color-ink)] dark:text-[var(--color-dark-ink)]">Strictly Necessary</p>
+            <p class="mt-1 text-sm text-[var(--color-ink-muted)] dark:text-[var(--color-dark-muted)]">
+              Required for security, basic functionality, and remembering preferences like theme and cookie choices. Always on.
+            </p>
+          </div>
+          <span
+            class="shrink-0 rounded-md bg-[var(--color-accent)]/10 px-2.5 py-1 text-xs font-semibold text-[var(--color-accent)] dark:bg-[var(--color-dark-accent)]/15 dark:text-[var(--color-dark-accent)]"
+          >
+            Always on
+          </span>
+        </div>
+      </li>
+
+      <li class="rounded-md border border-[var(--color-line)] p-4 dark:border-[var(--color-dark-line)]">
+        <label class="flex cursor-pointer items-start justify-between gap-4">
+          <span>
+            <span class="block text-sm font-semibold text-[var(--color-ink)] dark:text-[var(--color-dark-ink)]">Analytics</span>
+            <span class="mt-1 block text-sm text-[var(--color-ink-muted)] dark:text-[var(--color-dark-muted)]">
+              Helps me understand how people use the site so I can improve it. Loaded through Google Tag Manager when allowed.
+            </span>
+          </span>
+          <input
+            type="checkbox"
+            id="cookie-toggle-analytics"
+            class="cookie-toggle mt-0.5 h-5 w-5 shrink-0 rounded border-[var(--color-line)] text-[var(--color-accent)] focus:ring-[var(--color-accent)] dark:border-[var(--color-dark-line)] dark:text-[var(--color-dark-accent)]"
+          />
+        </label>
+      </li>
+
+      <li class="rounded-md border border-[var(--color-line)] p-4 dark:border-[var(--color-dark-line)]">
+        <label class="flex cursor-pointer items-start justify-between gap-4">
+          <span>
+            <span class="block text-sm font-semibold text-[var(--color-ink)] dark:text-[var(--color-dark-ink)]">Marketing</span>
+            <span class="mt-1 block text-sm text-[var(--color-ink-muted)] dark:text-[var(--color-dark-muted)]">
+              Used for advertising measurement and personalized ads when those tags are configured in Google Tag Manager.
+            </span>
+          </span>
+          <input
+            type="checkbox"
+            id="cookie-toggle-marketing"
+            class="cookie-toggle mt-0.5 h-5 w-5 shrink-0 rounded border-[var(--color-line)] text-[var(--color-accent)] focus:ring-[var(--color-accent)] dark:border-[var(--color-dark-line)] dark:text-[var(--color-dark-accent)]"
+          />
+        </label>
+      </li>
+    </ul>
+
+    <div class="mt-6 flex flex-col gap-2 sm:flex-row sm:justify-end">
+      <button type="button" id="cookie-save-prefs" class="btn-primary">Save preferences</button>
+      <button type="button" id="cookie-accept-all-modal" class="btn-secondary">Accept All</button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var STORAGE_KEY = 'jp-cookie-consent';
+
+    function gtag() {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(arguments);
+    }
+
+    function readConsent() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        var parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return null;
+        return {
+          necessary: true,
+          analytics: parsed.analytics === true,
+          marketing: parsed.marketing === true,
+          updatedAt: parsed.updatedAt || null,
+        };
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function writeConsent(analytics, marketing) {
+      var payload = {
+        necessary: true,
+        analytics: !!analytics,
+        marketing: !!marketing,
+        updatedAt: new Date().toISOString(),
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (_) {}
+      applyConsent(payload.analytics, payload.marketing);
+      return payload;
+    }
+
+    function applyConsent(analytics, marketing) {
+      var analyticsValue = analytics ? 'granted' : 'denied';
+      var marketingValue = marketing ? 'granted' : 'denied';
+      gtag('consent', 'update', {
+        ad_storage: marketingValue,
+        ad_user_data: marketingValue,
+        ad_personalization: marketingValue,
+        analytics_storage: analyticsValue,
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+      });
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'cookie_consent_update',
+        cookie_analytics: !!analytics,
+        cookie_marketing: !!marketing,
+      });
+    }
+
+    var banner = document.getElementById('cookie-banner');
+    var modal = document.getElementById('cookie-modal');
+    var analyticsToggle = document.getElementById('cookie-toggle-analytics');
+    var marketingToggle = document.getElementById('cookie-toggle-marketing');
+    var lastFocus = null;
+
+    function showEl(el) {
+      if (!el) return;
+      el.hidden = false;
+      el.classList.remove('hidden');
+      if (el === modal) el.classList.add('flex');
+    }
+
+    function hideEl(el) {
+      if (!el) return;
+      el.hidden = true;
+      el.classList.add('hidden');
+      if (el === modal) el.classList.remove('flex');
+    }
+
+    function openBanner() {
+      showEl(banner);
+    }
+
+    function closeBanner() {
+      hideEl(banner);
+    }
+
+    function syncToggles(consent) {
+      if (analyticsToggle) analyticsToggle.checked = !!(consent && consent.analytics);
+      if (marketingToggle) marketingToggle.checked = !!(consent && consent.marketing);
+    }
+
+    function openModal() {
+      lastFocus = document.activeElement;
+      var consent = readConsent();
+      syncToggles(consent);
+      closeBanner();
+      showEl(modal);
+      var closeBtn = document.getElementById('cookie-modal-close');
+      if (closeBtn) closeBtn.focus();
+      document.documentElement.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      hideEl(modal);
+      document.documentElement.style.overflow = '';
+      if (!readConsent()) openBanner();
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    }
+
+    function saveAndClose(analytics, marketing) {
+      writeConsent(analytics, marketing);
+      closeBanner();
+      hideEl(modal);
+      document.documentElement.style.overflow = '';
+    }
+
+    function openPreferences() {
+      openModal();
+    }
+
+    window.openCookiePreferences = openPreferences;
+
+    document.addEventListener('click', function (event) {
+      var target = event.target;
+      if (!(target instanceof Element)) return;
+      var trigger = target.closest('[data-cookie-settings]');
+      if (trigger) {
+        event.preventDefault();
+        openPreferences();
+      }
+    });
+
+    document.getElementById('cookie-accept-all')?.addEventListener('click', function () {
+      saveAndClose(true, true);
+    });
+    document.getElementById('cookie-reject')?.addEventListener('click', function () {
+      saveAndClose(false, false);
+    });
+    document.getElementById('cookie-customize')?.addEventListener('click', function () {
+      openModal();
+    });
+    document.getElementById('cookie-accept-all-modal')?.addEventListener('click', function () {
+      saveAndClose(true, true);
+    });
+    document.getElementById('cookie-save-prefs')?.addEventListener('click', function () {
+      saveAndClose(!!analyticsToggle?.checked, !!marketingToggle?.checked);
+    });
+    document.getElementById('cookie-modal-close')?.addEventListener('click', function () {
+      closeModal();
+    });
+
+    modal?.addEventListener('click', function (event) {
+      if (event.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && modal && !modal.hidden) {
+        closeModal();
+      }
+    });
+
+    var existing = readConsent();
+    if (existing) {
+      applyConsent(existing.analytics, existing.marketing);
+      hideEl(banner);
+      hideEl(modal);
+    } else {
+      openBanner();
+    }
+  })();
+</script>

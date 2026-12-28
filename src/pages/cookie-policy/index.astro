@@ -1,0 +1,129 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Cookie Policy"
+  description="How jessepoteet.com uses cookies and similar technologies, what each category does, and how to manage your preferences."
+>
+  <article class="site-shell section-pad max-w-3xl">
+    <p class="eyebrow">Legal</p>
+    <h1 class="mt-3 font-display text-4xl font-semibold sm:text-5xl">Cookie Policy</h1>
+    <p class="mt-5 text-lg leading-relaxed text-[var(--color-ink-muted)] dark:text-[var(--color-dark-muted)]">
+      This page explains the cookies and similar technologies used on jessepoteet.com, what they do, and how you control them.
+    </p>
+    <p class="mt-3 text-sm text-[var(--color-ink-muted)] dark:text-[var(--color-dark-muted)]">
+      Last updated: December 2026
+    </p>
+
+    <div class="mt-10 space-y-10 text-base leading-relaxed text-[var(--color-ink)] dark:text-[var(--color-dark-ink)] sm:text-lg">
+      <section class="space-y-4">
+        <h2 class="font-display text-2xl font-semibold sm:text-3xl">Who is responsible</h2>
+        <p class="text-[var(--color-ink-muted)] dark:text-[var(--color-dark-muted)]">
+          Jesse Poteet operates
+          <a href="https://jessepoteet.com" class="font-semibold underline underline-offset-2">https://jessepoteet.com</a>.
+          For privacy questions, use the
+          <a href="/contact" class="font-semibold underline underline-offset-2">contact form</a>.
+          The broader
+          <a href="/privacy-policy/" class="font-semibold underline underline-offset-2">Privacy Policy</a>
+          covers how personal information is handled beyond cookies.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="font-display text-2xl font-semibold sm:text-3xl">What cookies and similar tools are</h2>
+        <p class="text-[var(--color-ink-muted)] dark:text-[var(--color-dark-muted)]">
+          Cookies are small text files stored on your device. This site also uses related browser storage (such as localStorage) and tags loaded through Google Tag Manager. Together, they help the site remember preferences, stay secure, and (only with your permission) measure traffic or support advertising features.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="font-display text-2xl font-semibold sm:text-3xl">Consent Mode and defaults</h2>
+        <p class="text-[var(--color-ink-muted)] dark:text-[var(--color-dark-muted)]">
+          Before Google Tag Manager loads tags that need permission, the site sets Google Consent Mode v2 defaults so advertising and analytics storage start denied. Functionality and security storage start granted so the site can work. If you already saved a choice, that choice is restored from localStorage on load and Consent Mode is updated immediately.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="font-display text-2xl font-semibold sm:text-3xl">Cookie categories</h2>
+
+        <div class="space-y-6">
+          <div>
+            <h3 class="font-display text-xl font-semibold">Strictly Necessary</h3>
+            <p class="mt-2 text-[var(--color-ink-muted)] dark:text-[var(--color-dark-muted)]">
+              Always on. These are needed for core operation and security. Examples include remembering your cookie choices, remembering light/dark theme preference, and basic hosting or security measures from Cloudflare Pages. Without them, parts of the site would break or forget your settings.
+            </p>
+            <p class="mt-2 text-sm text-[var(--color-ink-muted)] dark:text-[var(--color-dark-muted)]">
+              Consent Mode signals: functionality_storage and security_storage (granted).
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-display text-xl font-semibold">Analytics</h3>
+            <p class="mt-2 text-[var(--color-ink-muted)] dark:text-[var(--color-dark-muted)]">
+              Optional. Used to understand how visitors move through the site so pages can be improved. Analytics tags run through Google Tag Manager only after you allow this category.
+            </p>
+            <p class="mt-2 text-sm text-[var(--color-ink-muted)] dark:text-[var(--color-dark-muted)]">
+              Consent Mode signal: analytics_storage.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="font-display text-xl font-semibold">Marketing</h3>
+            <p class="mt-2 text-[var(--color-ink-muted)] dark:text-[var(--color-dark-muted)]">
+              Optional. Used for advertising measurement and personalization when those tags are configured in Google Tag Manager. This category stays off unless you accept it.
+            </p>
+            <p class="mt-2 text-sm text-[var(--color-ink-muted)] dark:text-[var(--color-dark-muted)]">
+              Consent Mode signals: ad_storage, ad_user_data, and ad_personalization.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="font-display text-2xl font-semibold sm:text-3xl">How to manage preferences</h2>
+        <ul class="list-disc space-y-2 pl-5 text-[var(--color-ink-muted)] dark:text-[var(--color-dark-muted)]">
+          <li>
+            Use the on-site banner the first time you visit, or open
+            <button type="button" data-cookie-settings class="font-semibold underline underline-offset-2">Cookie Settings</button>
+            from the footer anytime.
+          </li>
+          <li>Choose Accept All, Reject Non-Essential, or Customize (Strictly Necessary stays on; Analytics and Marketing are toggles).</li>
+          <li>Your choice is saved in localStorage under a consent key for this site and updates Consent Mode right away.</li>
+          <li>You can also clear site data in your browser settings, which will remove the saved choice and show the banner again.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="font-display text-2xl font-semibold sm:text-3xl">Third-party and off-site tools</h2>
+        <p class="text-[var(--color-ink-muted)] dark:text-[var(--color-dark-muted)]">
+          Google Tag Manager may load Google or other vendor tags based on your consent and the container configuration. Newsletter signups on Beehiiv, social networks, booking tools, and linked brand sites may set their own cookies once you leave this domain. Those tools follow their own policies.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="font-display text-2xl font-semibold sm:text-3xl">Browser controls</h2>
+        <p class="text-[var(--color-ink-muted)] dark:text-[var(--color-dark-muted)]">
+          Most browsers let you block or delete cookies globally. Blocking all cookies can affect essential features (including remembering consent). Prefer the site’s Cookie Settings for category-level control when you want analytics or marketing off without breaking theme preferences.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="font-display text-2xl font-semibold sm:text-3xl">Updates</h2>
+        <p class="text-[var(--color-ink-muted)] dark:text-[var(--color-dark-muted)]">
+          This Cookie Policy may change when tags, vendors, or the law change. The “Last updated” date will reflect the latest revision.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="font-display text-2xl font-semibold sm:text-3xl">Contact</h2>
+        <p class="text-[var(--color-ink-muted)] dark:text-[var(--color-dark-muted)]">
+          Jesse Poteet ·
+          <a href="https://jessepoteet.com" class="font-semibold underline underline-offset-2">https://jessepoteet.com</a>
+          ·
+          <a href="/contact" class="font-semibold underline underline-offset-2">Contact form</a>
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
