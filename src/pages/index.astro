@@ -13,6 +13,7 @@ import {
   beliefs,
   gathered,
   operatorStack,
+  operatorStackSwag,
   pressMentions,
   printProStrategies,
 } from '@/config/brands';
@@ -223,6 +224,13 @@ const featuredPost = posts[0];
             <p class="mt-3 text-sm text-[var(--color-ink-muted)] dark:text-[var(--color-dark-muted)]">
               {brand.blurb}
             </p>
+            {brand.id === operatorStack.id && (
+              <p class="mt-4 text-sm font-semibold text-[var(--color-accent)] dark:text-[var(--color-dark-accent)]">
+                <a href={operatorStackSwag.url} rel="noopener noreferrer" target="_blank" class="hover:underline">
+                  Shop Operator Stack Swag <span aria-hidden="true">→</span>
+                </a>
+              </p>
+            )}
           </article>
         ))
       }
