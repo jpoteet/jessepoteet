@@ -80,8 +80,28 @@ const year = new Date().getFullYear();
   </div>
 
   <div class="border-t border-white/10">
-    <p class="site-shell py-5 text-xs text-white/40">
-      © {year} {SITE.name}. Built for clarity, not clutter. Leave room for the river.
-    </p>
+    <div class="site-shell flex flex-col gap-3 py-5 text-xs text-white/40 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {SITE.name}. Built for clarity, not clutter. Leave room for the river.</p>
+      <ul class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <li>
+          <a href="/privacy-policy/" class="transition hover:text-white/70">Privacy Policy</a>
+        </li>
+        <li>
+          <a href="/cookie-policy/" class="transition hover:text-white/70">Cookie Policy</a>
+        </li>
+        <li>
+          <a href="/terms/" class="transition hover:text-white/70">Terms of Service</a>
+        </li>
+        <li>
+          <button
+            type="button"
+            data-cookie-settings
+            class="transition hover:text-white/70"
+          >
+            Cookie Settings
+          </button>
+        </li>
+      </ul>
+    </div>
   </div>
 </footer>

@@ -99,4 +99,53 @@ const personJsonLd = {
   })();
 </script>
 
+<!-- Google Consent Mode v2 defaults (must run before GTM) -->
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted',
+    wait_for_update: 500,
+  });
+  (function restoreConsent() {
+    try {
+      const raw = localStorage.getItem('jp-cookie-consent');
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (!saved || typeof saved !== 'object') return;
+      const analytics = saved.analytics === true ? 'granted' : 'denied';
+      const marketing = saved.marketing === true ? 'granted' : 'denied';
+      gtag('consent', 'update', {
+        ad_storage: marketing,
+        ad_user_data: marketing,
+        ad_personalization: marketing,
+        analytics_storage: analytics,
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+      });
+    } catch (_) {}
+  })();
+</script>
+
+<!-- Google Tag Manager -->
+<script is:inline>
+  (function (w, d, s, l, i) {
+    w[l] = w[l] || [];
+    w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    var f = d.getElementsByTagName(s)[0],
+      j = d.createElement(s),
+      dl = l != 'dataLayer' ? '&l=' + l : '';
+    j.async = true;
+    j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+    f.parentNode.insertBefore(j, f);
+  })(window, document, 'script', 'dataLayer', 'GTM-TFD334DC');
+</script>
+
 <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
